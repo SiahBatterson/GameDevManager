@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://4kkw48vtt0ve"]
+
+[ext_resource type="Shader" uid="uid://b14dbe3hm1fjw" path="res://shimmerandoutline.gdshader" id="1_bobs2"]
+
+[sub_resource type="GDScript" id="GDScript_bobs2"]
+resource_name = "tooltip_create"
+script/source = "extends Node2D
+
+func _process(delta: float) -> void:
+	global_position = get_viewport().get_mouse_position() + Vector2(12,12)
+
+func create(tips = []):
+	var index = 0
+	for i in tips:
+		if index == 0:
+			$ColorRect/VBoxContainer/Label.text = i
+		else:
+			var new_label = $ColorRect/VBoxContainer/Label.duplicate()
+			new_label.text = i
+			$ColorRect/VBoxContainer.add_child(new_label)
+		index += 1
+	pass
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h4twa"]
+shader = ExtResource("1_bobs2")
+shader_parameter/shimmer_speed = 0.3
+shader_parameter/shimmer_strength = 0.25
+shader_parameter/shimmer_width = 1.0
+shader_parameter/border_width = 8.0
+shader_parameter/snake_speed = 0.25
+shader_parameter/snake_length = 0.15
+shader_parameter/outline_color = Color(0.2, 1, 0.6, 1)
+shader_parameter/shimmer_color = Color(1, 1, 0.709804, 1)
+
+[node name="Tooltip" type="Node2D"]
+z_index = 40
+script = SubResource("GDScript_bobs2")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_h4twa")
+offset_right = 274.0
+offset_bottom = 365.0
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect"]
+layout_mode = 0
+offset_top = 19.0
+offset_right = 275.0
+offset_bottom = 365.0
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="ColorRect/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Template Label"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="ColorRect/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Office" load_steps=2 format=3 uid="uid://daxega878qn5w"]
+
+[ext_resource type="Script" uid="uid://ci4iiv35n1n3" path="res://ResourceScripts/Office_Resource.gd" id="1_qamg4"]
+
+[resource]
+script = ExtResource("1_qamg4")
+office_id = 0
+office_name = "Cafe "
+lifetime_rev = 0.0
+lifetime_cost = 5.0
+base_daily_cost = 0.0
+base_daily_rev = 0.0
+upgrades = Array[Resource]([])
+employee_list = Array[Resource]([])
+metadata/_custom_type_script = "uid://ci4iiv35n1n3"

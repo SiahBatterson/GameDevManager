@@ -1,0 +1,69 @@
+[gd_scene load_steps=2 format=3 uid="uid://bhfchmiksg1wd"]
+
+[ext_resource type="Script" uid="uid://bl17ak12y3l4" path="res://eod_report.gd" id="1_bo274"]
+
+[node name="EOD Report" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bo274")
+
+[node name="Made_Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 487.0
+offset_top = 612.0
+offset_right = 531.0
+offset_bottom = 635.0
+scale = Vector2(4, 4)
+text = "Made"
+
+[node name="Amount" type="Label" parent="Made_Label"]
+layout_mode = 0
+offset_left = -54.0
+offset_top = 29.0
+offset_right = 106.0
+offset_bottom = 52.0
+text = "0.0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spent_label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 487.0
+offset_top = 956.0
+offset_right = 532.0
+offset_bottom = 979.0
+scale = Vector2(4, 4)
+text = "Spent"
+
+[node name="Amount" type="Label" parent="Spent_label"]
+layout_mode = 0
+offset_left = -54.0
+offset_top = 29.0
+offset_right = 106.0
+offset_bottom = 52.0
+text = "0.0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = -2
+layout_mode = 0
+offset_left = 308.0
+offset_top = 492.0
+offset_right = 846.0
+offset_bottom = 1308.0
+color = Color(0, 0, 0, 0.427451)
+
+[node name="Dismiss" type="Button" parent="."]
+layout_mode = 0
+offset_left = 393.0
+offset_top = 1295.0
+offset_right = 787.0
+offset_bottom = 1406.0
+text = "Process"
+
+[connection signal="pressed" from="Dismiss" to="." method="proceed_day"]

@@ -1,0 +1,111 @@
+[gd_scene load_steps=4 format=3 uid="uid://ujlenoknbxfe"]
+
+[ext_resource type="Script" uid="uid://1axf6d7vlhrp" path="res://tutorial.gd" id="1_awj50"]
+[ext_resource type="PackedScene" uid="uid://c77sis8cu1y75" path="res://Resources/debug.tscn" id="2_1x5oc"]
+[ext_resource type="Script" uid="uid://boa8p37u25ddl" path="res://Resources/camera_script.gd" id="3_njd2t"]
+
+[node name="Tutorial" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_awj50")
+
+[node name="Camera2D" type="Camera2D" parent="." groups=["Camera"]]
+position = Vector2(587, 1131)
+script = ExtResource("3_njd2t")
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 1925.0
+offset_right = 1110.0
+offset_bottom = 2179.0
+theme_override_font_sizes/font_size = 70
+autowrap_mode = 2
+
+[node name="Button" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 226.0
+offset_top = 1818.0
+offset_right = 982.0
+offset_bottom = 1887.0
+theme_override_font_sizes/font_size = 40
+text = "Advance"
+
+[node name="Debug" parent="." instance=ExtResource("2_1x5oc")]
+layout_mode = 1
+offset_bottom = -2141.0
+
+[node name="Studio Information" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 494.0
+offset_right = 1033.0
+offset_bottom = 1317.0
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Studio Information"]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 104.0
+offset_right = 747.0
+offset_bottom = 200.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 70
+text = "Name Your Studio"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextEdit" type="TextEdit" parent="Studio Information/Name"]
+layout_mode = 0
+offset_left = -82.0
+offset_top = 125.0
+offset_right = 716.0
+offset_bottom = 233.0
+theme_override_font_sizes/font_size = 60
+placeholder_text = "input name
+"
+
+[node name="Budget" type="Label" parent="Studio Information"]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 381.0
+offset_right = 732.0
+offset_bottom = 477.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 70
+text = "Starting Budget"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OptionButton" type="OptionButton" parent="Studio Information/Budget"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 113.0
+offset_right = 460.0
+offset_bottom = 190.0
+theme_override_font_sizes/font_size = 50
+alignment = 1
+item_count = 3
+popup/item_0/text = "Low"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "High"
+popup/item_2/id = 2
+
+[node name="Button" type="Button" parent="Studio Information"]
+layout_mode = 0
+offset_left = 281.0
+offset_top = 661.0
+offset_right = 563.0
+offset_bottom = 720.0
+text = "Start"
+
+[connection signal="pressed" from="Button" to="." method="advance_text"]
+[connection signal="pressed" from="Studio Information/Button" to="." method="_on_button_pressed"]

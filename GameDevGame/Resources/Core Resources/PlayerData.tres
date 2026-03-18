@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://ctuhe36cy2aun"]
+
+[ext_resource type="Script" uid="uid://dy6yxxktolrj6" path="res://ResourceScripts/Project_Resource.gd" id="1_7adbx"]
+[ext_resource type="Script" uid="uid://byjyve3c6td4s" path="res://ResourceScripts/PlayerData.gd" id="1_xkxxb"]
+
+[resource]
+script = ExtResource("1_xkxxb")
+Studio_Name = "My Cafe"
+money = 10000.0
+day = 0
+fans = 10
+cash_history = Array[float]([])
+sales_history = Array[int]([])
+profit_history = Array[float]([])
+games_on_sale = Array[ExtResource("1_7adbx")]([])
+studio_success = 5
+corperate_employees = Array[Resource]([])
+metadata/_custom_type_script = "uid://byjyve3c6td4s"

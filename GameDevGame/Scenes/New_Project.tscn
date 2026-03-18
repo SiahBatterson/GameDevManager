@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://bbpkbg1jqc3lb"]
+
+[ext_resource type="Script" uid="uid://c24uotdnie361" path="res://new_project.gd" id="1_7q3ev"]
+[ext_resource type="Shader" uid="uid://c1wq4kcy5luro" path="res://text_snake_outline.gdshader" id="2_q6kn3"]
+[ext_resource type="StyleBox" uid="uid://cwd2722maqprr" path="res://OUTLINE.tres" id="3_bsuqb"]
+[ext_resource type="StyleBox" uid="uid://utt0ecijnghy" path="res://FOCUS.tres" id="4_uowgy"]
+[ext_resource type="Shader" uid="uid://b14dbe3hm1fjw" path="res://shimmerandoutline.gdshader" id="5_7kwic"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yww65"]
+shader = ExtResource("2_q6kn3")
+shader_parameter/shimmer_color = Color(1, 1, 0, 1)
+shader_parameter/shimmer_speed = 200.0
+shader_parameter/shimmer_width = 150.0
+shader_parameter/shimmer_strength = 0.6
+shader_parameter/angle_degrees = 20.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lp4f4"]
+shader = ExtResource("5_7kwic")
+shader_parameter/shimmer_speed = 0.2
+shader_parameter/shimmer_strength = 0.159
+shader_parameter/shimmer_width = 0.453
+shader_parameter/border_width = 8.0
+shader_parameter/snake_speed = 0.45
+shader_parameter/snake_length = 0.5
+shader_parameter/outline_color = Color(0.2, 1, 0.6, 1)
+shader_parameter/shimmer_color = Color(1, 1, 0.254902, 1)
+
+[node name="New Project" type="Control"]
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -561.0
+offset_top = 424.0
+offset_right = -561.0
+offset_bottom = 424.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.4, 1.4)
+script = ExtResource("1_7q3ev")
+
+[node name="Name" type="Label" parent="."]
+material = SubResource("ShaderMaterial_yww65")
+layout_mode = 0
+offset_left = 750.0
+offset_top = 318.571
+offset_right = 924.0
+offset_bottom = 401.571
+theme_override_font_sizes/font_size = 60
+
+[node name="TextEdit" type="TextEdit" parent="Name"]
+layout_mode = 0
+offset_left = -45.0
+offset_top = 70.7143
+offset_right = 394.0
+offset_bottom = 141.714
+scale = Vector2(0.6, 0.6)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = ExtResource("3_bsuqb")
+placeholder_text = "Name of Game"
+wrap_mode = 1
+autowrap_mode = 2
+caret_blink = true
+
+[node name="Budget" type="Label" parent="."]
+material = SubResource("ShaderMaterial_yww65")
+layout_mode = 0
+offset_left = 643.571
+offset_top = 497.857
+offset_right = 850.571
+offset_bottom = 580.857
+theme_override_font_sizes/font_size = 60
+text = "Budget"
+
+[node name="TextEdit" type="OptionButton" parent="Budget"]
+layout_mode = 0
+offset_left = 219.286
+offset_top = 34.2857
+offset_right = 451.286
+offset_bottom = 80.2857
+scale = Vector2(0.6, 0.6)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/hover = ExtResource("4_uowgy")
+theme_override_styles/normal_mirrored = ExtResource("3_bsuqb")
+theme_override_styles/normal = ExtResource("3_bsuqb")
+alignment = 1
+selected = 0
+item_count = 4
+popup/item_0/text = "Low"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "High"
+popup/item_2/id = 2
+popup/item_3/text = "Extreme"
+popup/item_3/id = 3
+
+[node name="Genre" type="Label" parent="."]
+material = SubResource("ShaderMaterial_yww65")
+layout_mode = 0
+offset_left = 670.714
+offset_top = 582.857
+offset_right = 850.714
+offset_bottom = 665.857
+theme_override_font_sizes/font_size = 60
+text = "Genre"
+vertical_alignment = 1
+
+[node name="TextEdit" type="TextEdit" parent="Genre"]
+layout_mode = 0
+offset_left = 187.286
+offset_top = 35.0
+offset_right = 393.286
+offset_bottom = 91.0
+scale = Vector2(0.6, 0.6)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = ExtResource("3_bsuqb")
+placeholder_text = "placeholder"
+caret_blink = true
+
+[node name="TextureRect" type="ColorRect" parent="."]
+z_index = -3
+material = SubResource("ShaderMaterial_lp4f4")
+layout_mode = 0
+offset_left = 357.857
+offset_top = 346.429
+offset_right = 1304.86
+offset_bottom = 878.429
+mouse_filter = 2
+color = Color(0.196078, 0.215686, 0.447059, 1)
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 656.429
+offset_top = 735.714
+offset_right = 984.429
+offset_bottom = 801.714
+theme_override_font_sizes/font_size = 30
+theme_override_styles/hover = ExtResource("4_uowgy")
+theme_override_styles/normal = ExtResource("3_bsuqb")
+text = "Start Development"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 625.714
+offset_top = 443.277
+offset_right = 721.714
+offset_bottom = 498.277
+theme_override_font_sizes/font_size = 40
+text = "Price"
+
+[node name="HSlider" type="HSlider" parent="Label"]
+layout_mode = 0
+offset_left = 100.714
+offset_top = 15.7143
+offset_right = 349.714
+offset_bottom = 42.7143
+scale = Vector2(1.2, 1.2)
+min_value = 1.0
+max_value = 60.0
+value = 1.0
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 581.429
+offset_top = 455.42
+offset_right = 683.429
+offset_bottom = 510.42
+rotation = -0.646132
+scale = Vector2(0.6, 0.6)
+theme_override_colors/font_color = Color(0, 0.627451, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 40
+text = "40.0$"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="value_changed" from="Label/HSlider" to="." method="_on_h_slider_value_changed"]

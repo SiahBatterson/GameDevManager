@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://cvquftbvu3wij"]
+
+[ext_resource type="Script" uid="uid://dywvkt6h1xity" path="res://ProjectEvents/ProjectEvent.gd" id="1_r2g2i"]
+
+[resource]
+script = ExtResource("1_r2g2i")
+Event_title = "HR Complaint"
+event_desc = "A lead gameplay designer has been reported for making inappropriate comments towards some female coworkers. What should we do?"
+choice1 = "Fire Him"
+choice2 = "Do Nothing"
+correct_choice = "Fire Him"
+quality_reward = 0.1
+gameplay_reward = 0.0
+art_reward = 0.0
+music_reward = 0.0
+quality_pen = 1.0
+gameplay_pen = 2.0
+art_pen = 2.0
+music_pen = 2.0
+id = 2

@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://celaeaqllg8qn"]
+
+[ext_resource type="Script" uid="uid://bsq00xrmn604h" path="res://Scene Scripts/studio_information.gd" id="1_3jplu"]
+[ext_resource type="Shader" uid="uid://b14dbe3hm1fjw" path="res://Shaders/shimmerandoutline.gdshader" id="2_1ipyw"]
+[ext_resource type="PackedScene" uid="uid://ckybh5la3rufe" path="res://Scenes/manager_employee_list.tscn" id="3_2jhbn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2jhbn"]
+shader = ExtResource("2_1ipyw")
+shader_parameter/shimmer_speed = 0.1
+shader_parameter/shimmer_strength = 0.148
+shader_parameter/shimmer_width = 0.491
+shader_parameter/border_width = 8.0
+shader_parameter/snake_speed = 0.2
+shader_parameter/snake_length = 0.5
+shader_parameter/outline_color = Color(1, 0.619608, 0.341176, 0.905882)
+shader_parameter/shimmer_color = Color(1, 1, 0.235294, 1)
+
+[node name="StudioInformation" type="Control" unique_id=828399126]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3jplu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1819063362]
+material = SubResource("ShaderMaterial_2jhbn")
+layout_mode = 0
+offset_left = 211.0
+offset_top = 88.0
+offset_right = 1678.0
+offset_bottom = 913.0
+color = Color(0.615686, 0.254902, 0.258824, 1)
+
+[node name="Studio Name" type="Label" parent="." unique_id=1611988633]
+layout_mode = 0
+offset_left = 697.0
+offset_top = 116.0
+offset_right = 1194.0
+offset_bottom = 198.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 70
+text = "Studio Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Fans" type="Label" parent="." unique_id=1638243019]
+layout_mode = 0
+offset_left = 835.0
+offset_top = 216.0
+offset_right = 1164.0
+offset_bottom = 298.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "Fans"
+vertical_alignment = 1
+
+[node name="FansLabel" type="Label" parent="." unique_id=203042530]
+layout_mode = 0
+offset_left = 667.0
+offset_top = 216.0
+offset_right = 850.0
+offset_bottom = 298.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "Fans:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StudioRating" type="Label" parent="." unique_id=2041270526]
+layout_mode = 0
+offset_left = 873.0
+offset_top = 275.0
+offset_right = 1202.0
+offset_bottom = 357.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "Fans"
+vertical_alignment = 1
+
+[node name="StudioRatingLabel" type="Label" parent="." unique_id=1359863213]
+layout_mode = 0
+offset_left = 690.0
+offset_top = 275.0
+offset_right = 873.0
+offset_bottom = 357.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "Rating:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1789790934]
+position = Vector2(538, 211)
+points = PackedVector2Array(1, -1, 795, -1)
+
+[node name="Employee_Display" parent="." unique_id=1749240946 instance=ExtResource("3_2jhbn")]
+position = Vector2(627, 809)
+scale = Vector2(0.5, 0.5)

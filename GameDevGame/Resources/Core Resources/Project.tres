@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Project" format=3 uid="uid://cn4d0aa2u8tnw"]
+
+[ext_resource type="Script" uid="uid://n38hwnk5g25h" path="res://ResourceScripts/Employee.gd" id="1_voaro"]
+[ext_resource type="Script" uid="uid://dy6yxxktolrj6" path="res://ResourceScripts/Project_Resource.gd" id="2_a2n3h"]
+
+[resource]
+script = ExtResource("2_a2n3h")
+project_speed = 0.0
+project_budget = 0.0
+project_name = ""
+project_genre = ""
+employees = Array[ExtResource("1_voaro")]([])
+Quality = 0
+Sales = 0
+Cost = 0.0
+Stage = 0
+Stage_Progress = 0
+metadata/_custom_type_script = "uid://dy6yxxktolrj6"

@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3 uid="uid://d33l3dex65rlv"]
+
+[ext_resource type="Script" uid="uid://c1ns25kfep5du" path="res://Scene Scripts/employee_display.gd" id="1_xjjgw"]
+[ext_resource type="PackedScene" uid="uid://cn16f7v4fllw8" path="res://Scenes/star_for_rating.tscn" id="2_vngnl"]
+
+[node name="EmployeeDisplay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -2000.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xjjgw")
+
+[node name="Fire" type="Button" parent="."]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 127.0
+offset_right = 287.0
+offset_bottom = 170.0
+text = "Fire"
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 98.0
+offset_right = 311.0
+offset_bottom = 184.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 1, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 60
+text = "Name"
+vertical_alignment = 1
+
+[node name="RatingContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 181.0
+offset_right = 276.0
+offset_bottom = 209.6
+scale = Vector2(3, 3)
+
+[node name="Star_For_Rating" parent="RatingContainer" instance=ExtResource("2_vngnl")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+stretch_mode = 0
+
+[connection signal="pressed" from="Fire" to="." method="_on_fire_pressed"]

@@ -1,0 +1,73 @@
+[gd_scene load_steps=2 format=3 uid="uid://ckybh5la3rufe"]
+
+[sub_resource type="GDScript" id="GDScript_cgs5x"]
+resource_name = "show_employees"
+script/source = "extends Node2D
+@export var employee_list =  []
+@export var employee_card = preload(\"res://Scenes/employee_card.tscn\")
+const employee_path = \"res://Resources/Employee.tres\" 
+
+func _ready() -> void:
+	var timer = Timer.new()
+	timer.wait_time = 5.0
+	timer.one_shot = false
+	timer.autostart = true
+	
+	add_child(timer)
+	timer.timeout.connect(_on_timer_timeout)
+	refresh()
+		
+		
+func refresh():
+	if len(Tools.PlayerData.corperate_employees) > 0:
+		employee_list = Tools.PlayerData.corperate_employees
+	else:
+		return
+	for i in employee_list:
+		var new_employee = i.duplicate()
+		var new_card = employee_card.instantiate()
+		new_card.Employee = new_employee
+		new_card.is_purchase = false
+		print(\"--=-=-=-=-=-=-=-=-=-=-=-\")
+		print(\"Speed: \" + str(new_employee.speed))
+		print(\"Commitment: \" + str(new_employee.commitment))
+		print(\"Rating: \" + str(new_employee.rating))
+		print(\"Cost: \" + str(new_employee.cost))
+		print(\"--=-=-=-=-=-=-=-=-=-=-=-\")
+		$CardContainer.add_child(new_card)
+	
+func reset():
+	get_tree().reload_current_scene()
+	
+func _on_timer_timeout():
+	for i in $CardContainer.get_children():
+		i.queue_free()
+	refresh()
+"
+
+[node name="Employee_Display" type="Node2D"]
+position = Vector2(0, 892)
+script = SubResource("GDScript_cgs5x")
+
+[node name="Background" type="ColorRect" parent="."]
+visible = false
+offset_left = -697.0
+offset_top = -865.0
+offset_right = 1924.0
+offset_bottom = 166.0
+
+[node name="CardContainer" type="GridContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -617.0
+offset_top = -872.0
+offset_right = 1989.0
+offset_bottom = 168.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 130
+theme_override_constants/v_separation = 100
+columns = 5

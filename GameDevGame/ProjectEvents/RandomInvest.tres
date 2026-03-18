@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://by4afhe7n5hft"]
+
+[ext_resource type="Script" uid="uid://dywvkt6h1xity" path="res://ProjectEvents/ProjectEvent.gd" id="1_rmfi8"]
+
+[resource]
+script = ExtResource("1_rmfi8")
+Event_title = "New Idea"
+event_desc = "John has an idea! Should we do it for 5k?"
+choice1 = "Yes"
+choice2 = "No"
+correct_choice = "Yes"
+quality_reward = 0.1
+quality_chance_reward = 0.1
+gameplay_reward = 0.0
+art_reward = 0.0
+music_reward = 0.0
+cost = 5000
+randomize_rewards = true
+quality_pen = 0.0
+quality_chance_pen = 0.0
+gameplay_pen = 0.0
+art_pen = 0.0
+music_pen = 0.0
+id = 4

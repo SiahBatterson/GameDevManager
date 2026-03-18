@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://dnc00pmanqdqx"]
+
+[ext_resource type="Script" uid="uid://dgf6vlej8dkkp" path="res://graph_node.gd" id="1_mjs04"]
+
+[node name="GraphNode" type="Panel"]
+clip_children = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.9, 0.9)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Node2D" type="Node2D" parent="."]
+script = ExtResource("1_mjs04")
+
+[node name="Line" type="Line2D" parent="Node2D"]
+position = Vector2(47.7556, 1144.58)
+scale = Vector2(0.988889, 1.02222)
+points = PackedVector2Array(1097.78, -0.130493, 0, 0)

@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3 uid="uid://c32vjwlskv75n"]
+
+[ext_resource type="Script" uid="uid://iw38viboxjuf" path="res://Resources/scene_transition.gd" id="1_jrl4f"]
+
+[node name="SceneTransition" type="Control"]
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1454.0
+offset_top = -657.0
+offset_right = 1367.0
+offset_bottom = 1087.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jrl4f")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -9132.0
+offset_top = -5497.0
+offset_right = -8732.0
+offset_bottom = -5097.0
+scale = Vector2(100, 100)
+color = Color(0, 0, 0, 1)

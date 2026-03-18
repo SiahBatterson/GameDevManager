@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Upgrade" load_steps=2 format=3 uid="uid://b1k6e0nhmhlql"]
+
+[ext_resource type="Script" uid="uid://cjm7dypy81yeg" path="res://Specific Scripts/Upgrade.gd" id="1_wtim6"]
+
+[resource]
+script = ExtResource("1_wtim6")
+upgrade_name = "Employee"
+cost = 250
+is_on_timer = true
+timer_interval = 3
+cost_to_use_bool = true
+cost_to_use = 2
+effect_key = "auto_employee"
+effect_value = 1.0
+requires_total_upgrades = 0
+requires_upgrade = "Cafe Level"
+requires_upgrade_count = 1
+variable_pricing = true
+variable_pricing_mult = 1.1
+metadata/_custom_type_script = "uid://cjm7dypy81yeg"

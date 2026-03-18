@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://bg8qehgw8t402"]
+
+[ext_resource type="Script" uid="uid://dywvkt6h1xity" path="res://ProjectEvents/ProjectEvent.gd" id="1_asay7"]
+
+[resource]
+script = ExtResource("1_asay7")
+Event_title = "Art & Gameplay"
+event_desc = "The audience study shows that the games gameplay is very weak but the art team is on schedule. Should we continue at pace or focus more on gameplay?"
+choice1 = "Continue as planned"
+choice2 = "Focus on gameplay"
+correct_choice = "Focus on gameplay"
+quality_reward = 0.0
+gameplay_reward = 5.0
+art_reward = 0.0
+music_reward = 0.0
+quality_pen = 0.0
+gameplay_pen = 0.0
+art_pen = 0.0
+music_pen = 0.0
+id = 1

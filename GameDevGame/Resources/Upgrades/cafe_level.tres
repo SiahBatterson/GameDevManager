@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Upgrade" load_steps=2 format=3 uid="uid://br1d6gw7pach7"]
+
+[ext_resource type="Script" uid="uid://cjm7dypy81yeg" path="res://Specific Scripts/Upgrade.gd" id="1_v2hqu"]
+
+[resource]
+script = ExtResource("1_v2hqu")
+upgrade_name = "Cafe Level"
+cost = 500
+is_on_timer = false
+timer_interval = 6
+cost_to_use_bool = false
+cost_to_use = 10
+effect_key = "cafe_level"
+effect_value = 1.0
+requires_total_upgrades = 0
+requires_upgrade = ""
+requires_upgrade_count = 0
+variable_pricing = true
+variable_pricing_mult = 2.0
+metadata/_custom_type_script = "uid://cjm7dypy81yeg"

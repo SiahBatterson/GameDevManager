@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="World" format=3 uid="uid://drgweb2nd0wip"]
+
+[ext_resource type="Script" uid="uid://db8ism5ebjwxg" path="res://Specific Scripts/World.gd" id="1_2ekwb"]
+
+[resource]
+script = ExtResource("1_2ekwb")
+world_name = "New World"
+all_shops = Array[Resource]([])
+metadata/_custom_type_script = "uid://db8ism5ebjwxg"

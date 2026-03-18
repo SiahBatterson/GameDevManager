@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://d1o5onijk4y1d"]
+
+[ext_resource type="Script" uid="uid://dup10tuort23g" path="res://Resources/stage_progress_tracker.gd" id="1_0ftvu"]
+[ext_resource type="Texture2D" uid="uid://c4o3m4asu3q8a" path="res://asesprite/day_bar_under.png" id="1_s42cb"]
+[ext_resource type="Texture2D" uid="uid://bdctcfi25ae8w" path="res://asesprite/day_bar_overr.png" id="2_0ftvu"]
+
+[node name="StageProgressTracker" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_0ftvu")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 280.0
+offset_right = 982.0
+offset_bottom = 830.0
+max_value = 20.0
+nine_patch_stretch = true
+texture_under = ExtResource("1_s42cb")
+texture_progress = ExtResource("2_0ftvu")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 474.0
+offset_right = 954.0
+offset_bottom = 642.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "Stage Progress"
+horizontal_alignment = 1
+vertical_alignment = 1

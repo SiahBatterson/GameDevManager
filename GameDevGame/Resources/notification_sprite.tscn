@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://b5kwypj5h76tp"]
+
+[ext_resource type="Texture2D" uid="uid://d4fnexxhtw7sj" path="res://asesprite/plus-symbol-button.png" id="1_ee07u"]
+[ext_resource type="Script" uid="uid://dasogei73gi0" path="res://Resources/notification_sprite.gd" id="2_2s6fw"]
+
+[node name="Sprite" type="Sprite2D"]
+position = Vector2(579, 577)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_ee07u")
+script = ExtResource("2_2s6fw")

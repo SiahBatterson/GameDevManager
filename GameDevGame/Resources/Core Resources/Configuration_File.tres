@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Configuration" format=3 uid="uid://bgjlkemitm7vu"]
+
+[ext_resource type="Script" uid="uid://o0kfypp5n003" path="res://ResourceScripts/Configuration.gd" id="1_8kob2"]
+
+[resource]
+script = ExtResource("1_8kob2")
+Day_Length = 1
+Genres = Array[String](["Action", "Adventure", "RPG", "Stratagy"])
+debug_dev_speed = 0
+player_intellgience = 3.0
+metadata/_custom_type_script = "uid://o0kfypp5n003"

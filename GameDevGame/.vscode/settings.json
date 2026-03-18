@@ -1,0 +1,19 @@
+{
+    "files.autoSave": "onFocusChange",
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "files.exclude": {
+        "**/*.gd.uid": true,
+        "**/*.png": true,
+        "**/*.tscn": true,
+        "**/*.zip": true
+    },
+    "files.autoSaveWhenNoErrors": true,
+    "files.watcherExclude": {
+        "**/.gd.uid": true
+    },
+    "godotTools.editorPath.godot4": "d:\\Godot_v4\\Godot_v4.6.1-stable_win64.exe",
+    "editor.comments.insertSpace": true,
+    "editor.insertSpaces": false,
+    "javascript.format.insertSpaceAfterConstructor": false,
+    "editor.detectIndentation": false
+}

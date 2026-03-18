@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://c77sis8cu1y75"]
+
+[ext_resource type="Script" uid="uid://feq6827r8pug" path="res://Scene Scripts/debug.gd" id="1_4rvor"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4rvor"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="Debug" type="Control" unique_id=927901403]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4rvor")
+
+[node name="CreateOffice" type="Button" parent="." unique_id=205875575]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 20.0
+offset_right = 147.0
+offset_bottom = 79.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_4rvor")
+text = "+ Office
+"
+
+[node name="Employee_Generation" type="Button" parent="." unique_id=1060750975]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 23.0
+offset_right = 302.0
+offset_bottom = 82.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_4rvor")
+text = "+ Employee"
+
+[node name="Employee_Generation2" type="Button" parent="." unique_id=572444894]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 92.0
+offset_right = 302.0
+offset_bottom = 151.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_4rvor")
+text = "+ S Employee"
+
+[node name="Fresh Project" type="Button" parent="." unique_id=899641472]
+layout_mode = 0
+offset_left = 331.0
+offset_top = 23.0
+offset_right = 460.0
+offset_bottom = 82.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_4rvor")
+text = "+ Project"
+
+[node name="Print" type="Button" parent="." unique_id=868568833]
+layout_mode = 0
+offset_left = 490.0
+offset_top = 23.0
+offset_right = 619.0
+offset_bottom = 82.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_4rvor")
+text = "Print
+"
+
+[node name="Print2" type="Button" parent="." unique_id=1479046942]
+layout_mode = 0
+offset_left = 648.0
+offset_top = 24.0
+offset_right = 777.0
+offset_bottom = 83.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_4rvor")
+text = "Pause Toggle"
+
+[connection signal="pressed" from="CreateOffice" to="." method="call_create_cafe"]
+[connection signal="pressed" from="Employee_Generation" to="." method="debug_project"]
+[connection signal="pressed" from="Employee_Generation2" to="." method="_on_employee_generation_s_pressed"]
+[connection signal="pressed" from="Fresh Project" to="." method="new_project"]
+[connection signal="pressed" from="Print" to="." method="print_list"]
+[connection signal="pressed" from="Print2" to="." method="unpause_pressed"]

@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://cn16f7v4fllw8"]
+
+[ext_resource type="Texture2D" uid="uid://bvv8pm0t5dali" path="res://Downloads/star_16x16.png" id="1_jim2u"]
+
+[node name="Star_For_Rating" type="TextureRect"]
+offset_left = 0.999969
+offset_right = 17.0
+offset_bottom = 16.0
+scale = Vector2(30, 30)
+size_flags_horizontal = 6
+size_flags_vertical = 6
+texture = ExtResource("1_jim2u")
+stretch_mode = 4

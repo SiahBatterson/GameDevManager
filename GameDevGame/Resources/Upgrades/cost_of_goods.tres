@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Upgrade" load_steps=2 format=3 uid="uid://b0xq4rdj8feur"]
+
+[ext_resource type="Script" uid="uid://cjm7dypy81yeg" path="res://Specific Scripts/Upgrade.gd" id="1_qvv7l"]
+
+[resource]
+script = ExtResource("1_qvv7l")
+upgrade_name = "Cost Of Goods"
+cost = 150
+is_on_timer = false
+timer_interval = 6
+cost_to_use_bool = false
+cost_to_use = 10
+effect_key = "cost_of_goods"
+effect_value = 1.0
+requires_total_upgrades = 0
+requires_upgrade = "Cafe Level"
+requires_upgrade_count = 2
+metadata/_custom_type_script = "uid://cjm7dypy81yeg"

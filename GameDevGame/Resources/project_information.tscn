@@ -1,0 +1,326 @@
+[gd_scene format=3 uid="uid://cwd8rknb3ad47"]
+
+[ext_resource type="Script" uid="uid://dfxlp0ixjxcqk" path="res://Scene Scripts/project_information.gd" id="1_ljupk"]
+[ext_resource type="Texture2D" uid="uid://br48kb0wetydl" path="res://Asset Packs/RetroWindowsGUI/Windows_Inner_Frame_Inverted.png" id="1_spaf7"]
+[ext_resource type="Texture2D" uid="uid://d08eujxnalb4e" path="res://Asset Packs/RetroWindowsGUI/Windows_Progress_Fill.png" id="2_ljupk"]
+[ext_resource type="Shader" uid="uid://b14dbe3hm1fjw" path="res://Shaders/shimmerandoutline.gdshader" id="2_opgta"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4md5k"]
+shader = ExtResource("2_opgta")
+shader_parameter/shimmer_speed = 0.3
+shader_parameter/shimmer_strength = 0.15
+shader_parameter/shimmer_width = 0.7
+shader_parameter/border_width = 5.0
+shader_parameter/snake_speed = 0.4
+shader_parameter/snake_length = 0.5
+shader_parameter/outline_color = Color(0, 0.85, 1, 1)
+shader_parameter/shimmer_color = Color(0.624719, 0.234787, 2.11775e-06, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_opgta"]
+shader = ExtResource("2_opgta")
+shader_parameter/shimmer_speed = 0.03
+shader_parameter/shimmer_strength = 0.1
+shader_parameter/shimmer_width = 0.5
+shader_parameter/border_width = 20.0
+shader_parameter/snake_speed = 0.2
+shader_parameter/snake_length = 0.7
+shader_parameter/outline_color = Color(0.480739, 0.647501, 1, 1)
+shader_parameter/shimmer_color = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sxff0"]
+shader = ExtResource("2_opgta")
+shader_parameter/shimmer_speed = 0.2
+shader_parameter/shimmer_strength = 0.18
+shader_parameter/shimmer_width = 0.5
+shader_parameter/border_width = 40.0
+shader_parameter/snake_speed = 0.4
+shader_parameter/snake_length = 0.7
+shader_parameter/outline_color = Color(0.334856, 0.427555, 0.821047, 1)
+shader_parameter/shimmer_color = Color(1, 1, 0.419608, 1)
+
+[node name="Project Information" type="Control" unique_id=1901183404]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ljupk")
+
+[node name="Background" type="ColorRect" parent="." unique_id=783331477]
+material = SubResource("ShaderMaterial_4md5k")
+layout_mode = 0
+offset_left = -5.0
+offset_top = 6.0
+offset_right = 1912.0
+offset_bottom = 1072.0
+color = Color(0.375567, 0.184934, 0.210434, 1)
+
+[node name="Budget" type="Label" parent="." unique_id=1961793173]
+layout_mode = 0
+offset_left = 770.0
+offset_top = 351.0
+offset_right = 1925.0
+offset_bottom = 647.0
+theme_override_font_sizes/font_size = 80
+text = "Budget"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Genre" type="Label" parent="." unique_id=130777487]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 135.0
+offset_right = 1202.0
+offset_bottom = 431.0
+theme_override_font_sizes/font_size = 80
+text = "Genre"
+vertical_alignment = 1
+
+[node name="Name" type="Label" parent="." unique_id=2043912448]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 5.0
+offset_right = 665.0
+offset_bottom = 260.0
+theme_override_font_sizes/font_size = 95
+text = "Project Name"
+vertical_alignment = 1
+
+[node name="Spent" type="TextureProgressBar" parent="." unique_id=2123189619]
+layout_mode = 0
+offset_left = 1633.0
+offset_top = 606.0
+offset_right = 1741.0
+offset_bottom = 1171.0
+rotation = 1.5708
+value = 50.0
+fill_mode = 3
+nine_patch_stretch = true
+texture_under = ExtResource("1_spaf7")
+texture_progress = ExtResource("2_ljupk")
+
+[node name="Spent_Label" type="Label" parent="Spent" unique_id=359156912]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 524.0
+offset_right = 445.0
+offset_bottom = 607.0
+rotation = -1.5708
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 60
+text = "% Budget Used"
+
+[node name="Extra" type="Label" parent="Spent" unique_id=1050247457]
+visible = false
+layout_mode = 0
+offset_left = 19.0
+offset_top = 347.0
+offset_right = 148.0
+offset_bottom = 416.0
+rotation = -1.5708
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 50
+text = "+50%"
+
+[node name="StageProgress" type="TextureProgressBar" parent="." unique_id=899249422]
+layout_mode = 0
+offset_left = 597.0
+offset_top = 477.0
+offset_right = 705.0
+offset_bottom = 1042.0
+rotation = 1.5708
+max_value = 80.0
+value = 50.0
+fill_mode = 3
+nine_patch_stretch = true
+texture_under = ExtResource("1_spaf7")
+texture_progress = ExtResource("2_ljupk")
+
+[node name="Progress Label" type="Label" parent="StageProgress" unique_id=137335207]
+layout_mode = 0
+offset_left = -68.0
+offset_top = 523.0
+offset_right = 403.0
+offset_bottom = 606.0
+rotation = -1.5708
+theme_override_font_sizes/font_size = 50
+text = "% Project Complete"
+
+[node name="RatingContainer" type="CenterContainer" parent="." unique_id=874147470]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 838.0
+offset_right = 1087.0
+offset_bottom = 1304.0
+
+[node name="Gameplay" type="Label" parent="." unique_id=911389474]
+z_index = 1
+layout_mode = 0
+offset_left = 57.0
+offset_top = 603.0
+offset_right = 251.0
+offset_bottom = 658.0
+scale = Vector2(2, 2)
+theme_override_font_sizes/font_size = 40
+text = "Gameplay"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="Gameplay" unique_id=1632881429]
+layout_mode = 0
+offset_left = 204.0
+offset_top = 4.0
+offset_right = 258.0
+offset_bottom = 59.0
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="Gameplay" unique_id=566118910]
+z_index = -1
+material = SubResource("ShaderMaterial_opgta")
+layout_mode = 0
+offset_left = -3.0
+offset_top = 1.0
+offset_right = 200.0
+offset_bottom = 61.0
+color = Color(0.0745098, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Gameplay" unique_id=1362285016]
+z_index = -1
+material = SubResource("ShaderMaterial_sxff0")
+layout_mode = 0
+offset_left = 201.0
+offset_top = 1.0
+offset_right = 261.0
+offset_bottom = 61.0
+color = Color(0.000750177, 8.07859e-11, 1.17507e-10, 1)
+
+[node name="Art" type="Label" parent="." unique_id=571368609]
+z_index = 1
+layout_mode = 0
+offset_left = 57.0
+offset_top = 745.0
+offset_right = 251.0
+offset_bottom = 800.0
+scale = Vector2(2, 2)
+theme_override_font_sizes/font_size = 40
+text = "Art"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="Art" unique_id=1249412512]
+layout_mode = 0
+offset_left = 204.0
+offset_top = 4.0
+offset_right = 258.0
+offset_bottom = 59.0
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="Art" unique_id=1908014303]
+z_index = -1
+material = SubResource("ShaderMaterial_opgta")
+layout_mode = 0
+offset_left = -3.0
+offset_top = 1.0
+offset_right = 200.0
+offset_bottom = 61.0
+color = Color(0.0745098, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Art" unique_id=2101547547]
+z_index = -1
+material = SubResource("ShaderMaterial_sxff0")
+layout_mode = 0
+offset_left = 201.0
+offset_top = 1.0
+offset_right = 261.0
+offset_bottom = 61.0
+color = Color(0.000750177, 8.07859e-11, 1.17507e-10, 1)
+
+[node name="Music" type="Label" parent="." unique_id=799031489]
+z_index = 1
+layout_mode = 0
+offset_left = 57.0
+offset_top = 890.0
+offset_right = 251.0
+offset_bottom = 945.0
+scale = Vector2(2, 2)
+theme_override_font_sizes/font_size = 40
+text = "Music"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="Music" unique_id=1040695208]
+layout_mode = 0
+offset_left = 204.0
+offset_top = 4.0
+offset_right = 258.0
+offset_bottom = 59.0
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="Music" unique_id=754954254]
+z_index = -1
+material = SubResource("ShaderMaterial_opgta")
+layout_mode = 0
+offset_left = -3.0
+offset_top = 1.0
+offset_right = 200.0
+offset_bottom = 61.0
+color = Color(0.0745098, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Music" unique_id=1236005291]
+z_index = -1
+material = SubResource("ShaderMaterial_sxff0")
+layout_mode = 0
+offset_left = 201.0
+offset_top = 1.0
+offset_right = 261.0
+offset_bottom = 61.0
+color = Color(0.000750177, 8.07859e-11, 1.17507e-10, 1)
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1029967068]
+position = Vector2(-201, 157)
+points = PackedVector2Array(243, 49, 868, 48)
+
+[node name="Line2D3" type="Line2D" parent="." unique_id=850763968]
+position = Vector2(788, 535)
+points = PackedVector2Array(243, 49, 675.264, 48.3083, 868, 48)
+
+[node name="Line2D4" type="Line2D" parent="." unique_id=2131214934]
+position = Vector2(788, 374)
+points = PackedVector2Array(243, 49, 675.264, 48.3083, 868, 48)
+
+[node name="Line2D5" type="Line2D" parent="." unique_id=1523019564]
+position = Vector2(788, 374)
+points = PackedVector2Array(248, 48, 248, 213)
+
+[node name="Line2D6" type="Line2D" parent="." unique_id=201935768]
+position = Vector2(1416, 369)
+points = PackedVector2Array(248, 48, 248, 213)
+
+[node name="Line2D2" type="Line2D" parent="." unique_id=72096406]
+position = Vector2(-198, 317)
+points = PackedVector2Array(243, 49, 868, 48)
+
+[node name="LabelBudget" type="Label" parent="." unique_id=646527716]
+layout_mode = 0
+offset_left = 1172.0
+offset_top = 340.0
+offset_right = 1505.0
+offset_bottom = 423.0
+theme_override_font_sizes/font_size = 50
+text = "Game Budget"
+horizontal_alignment = 1
+vertical_alignment = 1

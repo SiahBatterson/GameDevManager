@@ -1,0 +1,55 @@
+[gd_scene load_steps=3 format=3 uid="uid://cigdeiv47t15v"]
+
+[ext_resource type="Script" uid="uid://c5uxko1i2bll4" path="res://Scene Scripts/Puchase_Upgrade.gd" id="1_5eb03"]
+[ext_resource type="Script" uid="uid://c2oshaqajenb5" path="res://General Scripts/count.gd" id="2_4w0ce"]
+
+[node name="EmployeeButton" type="Button"]
+offset_right = 124.0
+offset_bottom = 118.0
+theme_override_font_sizes/font_size = 80
+text = "+
+"
+script = ExtResource("1_5eb03")
+upgrade = "auto_employee"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 131.25
+offset_top = 5.0
+offset_right = 508.25
+offset_bottom = 115.0
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 60
+text = "Employee"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="cost" type="Label" parent="."]
+layout_mode = 0
+offset_left = 658.75
+offset_top = 12.5
+offset_right = 1035.75
+offset_bottom = 122.5
+theme_override_font_sizes/font_size = 80
+text = "100$"
+vertical_alignment = 1
+
+[node name="Amount" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -106.25
+offset_top = 7.50011
+offset_right = -8.25002
+offset_bottom = 105.5
+color = Color(0, 0, 0, 0.384314)
+
+[node name="Label" type="Label" parent="Amount"]
+layout_mode = 0
+offset_right = 97.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_4w0ce")
+
+[connection signal="pressed" from="." to="." method="onPress"]

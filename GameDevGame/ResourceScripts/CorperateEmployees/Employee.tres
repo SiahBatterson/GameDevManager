@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PlayerData" load_steps=2 format=3 uid="uid://kx22el4q02hf"]
+
+[ext_resource type="Script" uid="uid://n38hwnk5g25h" path="res://Specific Scripts/Employee.gd" id="1_kdlvg"]
+
+[resource]
+script = ExtResource("1_kdlvg")
+speed = 0
+cost = 0.0
+commitment = 0

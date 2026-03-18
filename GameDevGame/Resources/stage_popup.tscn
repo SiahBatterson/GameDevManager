@@ -1,0 +1,385 @@
+[gd_scene load_steps=5 format=3 uid="uid://cbipw3xun5wik"]
+
+[ext_resource type="Script" uid="uid://ch4avsri28q3a" path="res://stage_popup.gd" id="1_4kxis"]
+[ext_resource type="Shader" uid="uid://b14dbe3hm1fjw" path="res://shimmerandoutline.gdshader" id="2_7vpgl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2pyrg"]
+shader = ExtResource("2_7vpgl")
+shader_parameter/shimmer_speed = 0.3
+shader_parameter/shimmer_strength = 0.35
+shader_parameter/shimmer_width = 0.15
+shader_parameter/border_width = 0.02
+shader_parameter/snake_speed = 2.0
+shader_parameter/snake_length = 0.08
+shader_parameter/outline_color = Color(0.2, 1, 0.6, 1)
+shader_parameter/shimmer_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Theme" id="Theme_4kxis"]
+OptionButton/font_sizes/font_size = 60
+
+[node name="NextStage" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -326.0
+offset_top = 740.0
+offset_right = -326.0
+offset_bottom = 740.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4kxis")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 99.0
+offset_right = 1782.0
+offset_bottom = 879.0
+color = Color(0, 0, 0, 0.760784)
+
+[node name="ColorRect2" type="ColorRect" parent="ColorRect"]
+z_index = -1
+material = SubResource("ShaderMaterial_2pyrg")
+layout_mode = 0
+offset_left = -6.0
+offset_top = -7.0
+offset_right = 1717.0
+offset_bottom = 785.0
+color = Color(0, 0, 0, 1)
+
+[node name="Project_Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 468.0
+offset_top = 82.0
+offset_right = 1411.0
+offset_bottom = 222.0
+theme_override_font_sizes/font_size = 75
+text = "Project Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Est_spent_Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 468.0
+offset_top = 265.0
+offset_right = 1411.0
+offset_bottom = 405.0
+theme_override_font_sizes/font_size = 75
+text = "Est. Spent on Project"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Est_spent" type="Label" parent="."]
+layout_mode = 0
+offset_left = 468.76
+offset_top = 364.0
+offset_right = 1411.76
+offset_bottom = 504.0
+theme_override_font_sizes/font_size = 60
+text = "Project Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line2D" type="Line2D" parent="."]
+position = Vector2(443.76, 253)
+scale = Vector2(0.986692, 1)
+points = PackedVector2Array(-8, -5, 1024, -3)
+
+[node name="Line2D2" type="Line2D" parent="."]
+position = Vector2(434.76, 522)
+scale = Vector2(0.986692, 1)
+points = PackedVector2Array(-8, -5, 1024, -3)
+
+[node name="Finish" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1376.0
+offset_top = 610.0
+offset_right = 1877.0
+offset_bottom = 853.0
+scale = Vector2(0.7, 0.7)
+theme_override_font_sizes/font_size = 60
+text = "Progress Stage"
+
+[node name="Final" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_left = -79.0
+offset_top = -624.0
+offset_right = -39.0
+offset_bottom = -584.0
+scale = Vector2(0.8, 0.8)
+
+[node name="Stage4" type="Control" parent="Final"]
+visible = false
+anchors_preset = 0
+offset_left = 148.75
+offset_top = 358.75
+offset_right = 188.75
+offset_bottom = 398.75
+scale = Vector2(0.8, 0.8)
+
+[node name="Rating_Label2" type="Label" parent="Final/Stage4"]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 2431.0
+offset_right = 1040.0
+offset_bottom = 2571.0
+theme_override_font_sizes/font_size = 75
+text = "Current Rating:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Rating2" type="Label" parent="Final/Stage4"]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 2534.0
+offset_right = 1042.0
+offset_bottom = 2674.0
+theme_override_font_sizes/font_size = 60
+text = "Project Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Advertising_Label" type="Label" parent="Final/Stage4"]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 1379.0
+offset_right = 1040.0
+offset_bottom = 1519.0
+theme_override_font_sizes/font_size = 75
+text = "Advertising Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Social Media" type="CheckButton" parent="Final/Stage4"]
+layout_mode = 0
+offset_left = 221.0
+offset_top = 1513.0
+offset_right = 567.0
+offset_bottom = 1604.0
+scale = Vector2(2, 2)
+theme = SubResource("Theme_4kxis")
+theme_override_font_sizes/font_size = 25
+text = "Social Media"
+flat = true
+
+[node name="Label" type="Label" parent="Final/Stage4/Social Media"]
+layout_mode = 0
+offset_left = 341.5
+offset_top = 30.0
+offset_right = 412.5
+offset_bottom = 53.0
+rotation = -0.436332
+text = "+5% Cost"
+
+[node name="Label2" type="Label" parent="Final/Stage4/Social Media"]
+layout_mode = 0
+offset_left = 337.5
+offset_top = 73.0
+offset_right = 408.5
+offset_bottom = 96.0
+rotation = -0.436332
+text = "+5% Cost"
+
+[node name="Label3" type="Label" parent="Final/Stage4/Social Media"]
+layout_mode = 0
+offset_left = 342.0
+offset_top = 119.0
+offset_right = 422.0
+offset_bottom = 142.0
+rotation = -0.436332
+text = "+15% Cost"
+
+[node name="Influencers" type="CheckButton" parent="Final/Stage4"]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 1601.0
+offset_right = 568.0
+offset_bottom = 1692.0
+scale = Vector2(2, 2)
+theme = SubResource("Theme_4kxis")
+theme_override_font_sizes/font_size = 25
+text = "Influencers"
+flat = true
+
+[node name="Firm" type="CheckButton" parent="Final/Stage4"]
+layout_mode = 0
+offset_left = 221.0
+offset_top = 1689.0
+offset_right = 567.0
+offset_bottom = 1780.0
+scale = Vector2(2, 2)
+theme = SubResource("Theme_4kxis")
+theme_override_font_sizes/font_size = 25
+text = "Hire an advertising firm"
+flat = true
+
+[node name="Stage3" type="Control" parent="Final"]
+anchors_preset = 0
+offset_top = 142.0
+offset_right = 40.0
+offset_bottom = 182.0
+
+[node name="Rating_Label" type="Label" parent="Final/Stage3"]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 1294.0
+offset_right = 1040.0
+offset_bottom = 1434.0
+theme_override_font_sizes/font_size = 75
+text = "Current Rating:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Rating" type="Label" parent="Final/Stage3"]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 1397.0
+offset_right = 1042.0
+offset_bottom = 1537.0
+theme_override_font_sizes/font_size = 60
+text = "Project Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Redevelop" type="Button" parent="Final/Stage3"]
+layout_mode = 0
+offset_left = 364.0
+offset_top = 1542.0
+offset_right = 782.0
+offset_bottom = 1666.0
+theme_override_font_sizes/font_size = 45
+text = "Remaster Game?"
+
+[node name="RotatingOption" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 7.00003
+offset_top = 7.99999
+offset_right = 47.0
+offset_bottom = 48.0
+scale = Vector2(0.8, 0.8)
+
+[node name="Add_Money" type="Label" parent="RotatingOption"]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 686.0
+offset_right = 1045.0
+offset_bottom = 895.0
+theme_override_font_sizes/font_size = 75
+text = "Add Additional Development Money?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Budget_Increase" type="OptionButton" parent="RotatingOption"]
+layout_mode = 0
+offset_left = 219.0
+offset_top = 924.0
+offset_right = 934.0
+offset_bottom = 1015.0
+theme = SubResource("Theme_4kxis")
+theme_override_font_sizes/font_size = 60
+flat = true
+selected = 4
+allow_reselect = true
+item_count = 5
+popup/item_0/text = "5%"
+popup/item_0/id = 0
+popup/item_1/text = "10%"
+popup/item_1/id = 1
+popup/item_2/text = "25%"
+popup/item_2/id = 2
+popup/item_3/text = "30%"
+popup/item_3/id = 3
+popup/item_4/text = "0% Additional Spending"
+popup/item_4/id = 4
+
+[node name="Add_Dev_Time" type="Label" parent="RotatingOption"]
+visible = false
+layout_mode = 0
+offset_left = 102.0
+offset_top = 685.0
+offset_right = 1045.0
+offset_bottom = 894.0
+theme_override_font_sizes/font_size = 75
+text = "Add Additional Playtesting Time?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Time_Increase" type="OptionButton" parent="RotatingOption"]
+visible = false
+layout_mode = 0
+offset_left = 219.0
+offset_top = 923.0
+offset_right = 934.0
+offset_bottom = 1014.0
+theme = SubResource("Theme_4kxis")
+theme_override_font_sizes/font_size = 60
+flat = true
+selected = 4
+allow_reselect = true
+item_count = 5
+popup/item_0/text = "5 days"
+popup/item_0/id = 0
+popup/item_1/text = "10 days"
+popup/item_1/id = 1
+popup/item_2/text = "25 days"
+popup/item_2/id = 2
+popup/item_3/text = "30 days"
+popup/item_3/id = 3
+popup/item_4/text = "0 days"
+popup/item_4/id = 4
+
+[node name="Price" type="HSlider" parent="RotatingOption"]
+layout_mode = 0
+offset_left = 736.25
+offset_top = 841.25
+offset_right = 1140.25
+offset_bottom = 857.25
+scale = Vector2(1.5, 1.5)
+min_value = 1.0
+max_value = 60.0
+step = 0.5
+value = 1.0
+
+[node name="Label" type="Label" parent="RotatingOption/Price"]
+layout_mode = 0
+offset_left = 412.0
+offset_top = -23.3334
+offset_right = 575.0
+offset_bottom = 31.6666
+theme_override_font_sizes/font_size = 40
+text = "Price: 1$"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DevFocus" type="OptionButton" parent="."]
+layout_mode = 0
+offset_left = 851.0
+offset_top = 727.0
+offset_right = 1355.0
+offset_bottom = 837.0
+item_count = 3
+popup/item_0/text = "Art"
+popup/item_0/id = 0
+popup/item_1/text = "Gameplay"
+popup/item_1/id = 1
+popup/item_2/text = "Music"
+popup/item_2/id = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 853.0
+offset_top = 545.0
+offset_right = 1353.0
+offset_bottom = 714.0
+theme_override_font_sizes/font_size = 60
+text = "Development Stage Focus"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[connection signal="pressed" from="Finish" to="." method="_on_finish_pressed"]
+[connection signal="pressed" from="Final/Stage3/Redevelop" to="." method="redesign"]

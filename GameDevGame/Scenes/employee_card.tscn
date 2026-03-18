@@ -1,0 +1,123 @@
+[gd_scene load_steps=5 format=3 uid="uid://qx10wc3fbr28"]
+
+[ext_resource type="Script" uid="uid://cpg0srrsce0ct" path="res://Scene Scripts/employee_card.gd" id="1_uqns5"]
+[ext_resource type="Texture2D" uid="uid://d15yxmpro3wdm" path="res://Asset Packs/ModularCardsRPG-2/Assets/back_black.png" id="2_2ujgd"]
+[ext_resource type="Texture2D" uid="uid://dl4lx4x64tgjr" path="res://Asset Packs/ModularCardsRPG-2/Assets/banner_black.png" id="3_md1hh"]
+[ext_resource type="Texture2D" uid="uid://dgog6xbsy8gjn" path="res://Asset Packs/ModularCardsRPG-2/Assets/banner_aqua.png" id="4_md1hh"]
+
+[node name="EmployeeCard" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 290.25
+offset_bottom = 387.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_uqns5")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 291.0
+offset_bottom = 388.0
+texture = ExtResource("2_2ujgd")
+
+[node name="Name_Label" type="Label" parent="."]
+z_index = 1
+layout_mode = 0
+offset_left = 5.0
+offset_top = 15.0
+offset_right = 284.0
+offset_bottom = 56.0
+text = "Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cost" type="Label" parent="."]
+z_index = 1
+layout_mode = 0
+offset_left = 5.0
+offset_top = 50.0
+offset_right = 284.0
+offset_bottom = 91.0
+theme_override_font_sizes/font_size = 10
+text = "Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RatingContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 97.0
+offset_right = 233.0
+offset_bottom = 137.0
+alignment = 1
+
+[node name="Control" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Banner" type="TextureRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -18.0
+offset_right = 264.0
+offset_bottom = 67.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_md1hh")
+expand_mode = 3
+
+[node name="Banner2" type="TextureRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 41.0
+offset_top = 28.0
+offset_right = 320.0
+offset_bottom = 113.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_md1hh")
+expand_mode = 3
+
+[node name="Buy" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -106.125
+offset_top = 56.5
+offset_right = 110.875
+offset_bottom = 237.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(108.5, 90.5)
+texture_normal = ExtResource("4_md1hh")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Buy"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 74.0
+offset_right = 202.0
+offset_bottom = 98.0
+text = "Purchase"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="on_hover"]
+[connection signal="mouse_exited" from="." to="." method="exit_hover"]
+[connection signal="mouse_entered" from="Buy" to="." method="on_buy_hover"]
+[connection signal="mouse_exited" from="Buy" to="." method="on_buy_unhover"]
+[connection signal="pressed" from="Buy" to="." method="_on_buy_pressed"]

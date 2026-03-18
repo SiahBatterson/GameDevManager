@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://bx3bvh62pefrt"]
+
+[ext_resource type="Shader" uid="uid://b14dbe3hm1fjw" path="res://Shaders/shimmerandoutline.gdshader" id="1_22fy6"]
+[ext_resource type="Script" uid="uid://c4g2g2y4mwdwt" path="res://Scene Scripts/SalesGraph.gd" id="1_gk7mq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_npbaq"]
+shader = ExtResource("1_22fy6")
+shader_parameter/shimmer_speed = 0.05
+shader_parameter/shimmer_strength = 0.05
+shader_parameter/shimmer_width = 0.4
+shader_parameter/border_width = 0.02
+shader_parameter/snake_speed = 3.0
+shader_parameter/snake_length = 0.15
+shader_parameter/outline_color = Color(0, 0.252096, 0.302995, 1)
+shader_parameter/shimmer_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gk7mq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_22fy6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_npbaq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7iama"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5nn73"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wshrt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3q1l2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bqv44"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i2poq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jepbg"]
+
+[sub_resource type="Theme" id="Theme_gk7mq"]
+HScrollBar/icons/decrement = null
+HScrollBar/icons/decrement_highlight = null
+HScrollBar/icons/decrement_pressed = null
+HScrollBar/icons/increment = null
+HScrollBar/icons/increment_highlight = null
+HScrollBar/icons/increment_pressed = null
+HScrollBar/styles/grabber = SubResource("StyleBoxEmpty_gk7mq")
+HScrollBar/styles/grabber_highlight = SubResource("StyleBoxEmpty_22fy6")
+HScrollBar/styles/grabber_pressed = SubResource("StyleBoxEmpty_npbaq")
+HScrollBar/styles/scroll = SubResource("StyleBoxEmpty_7iama")
+HScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_5nn73")
+VScrollBar/icons/decrement = null
+VScrollBar/icons/decrement_highlight = null
+VScrollBar/icons/decrement_pressed = null
+VScrollBar/icons/increment = null
+VScrollBar/icons/increment_highlight = null
+VScrollBar/icons/increment_pressed = null
+VScrollBar/styles/grabber = SubResource("StyleBoxEmpty_wshrt")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxEmpty_3q1l2")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxEmpty_bqv44")
+VScrollBar/styles/scroll = SubResource("StyleBoxEmpty_i2poq")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_jepbg")
+
+[node name="GraphNode" type="GraphEdit" unique_id=2087428223]
+material = SubResource("ShaderMaterial_npbaq")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -618.5
+offset_top = -352.0
+offset_right = 618.5
+offset_bottom = 352.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_gk7mq")
+panning_scheme = 1
+zoom_min = 1.0
+zoom_max = 1.0
+zoom_step = 1.0
+minimap_enabled = false
+show_menu = false
+show_zoom_buttons = false
+show_grid_buttons = false
+show_minimap_button = false
+show_arrange_button = false
+script = ExtResource("1_gk7mq")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=293938684]
+visible = false
+layout_mode = 0
+offset_left = -16.0
+offset_top = -13.0
+offset_right = 784.0
+offset_bottom = 718.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=497006227]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=1186439852]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 60
+text = "Total Sales"
+horizontal_alignment = 1
+vertical_alignment = 1
